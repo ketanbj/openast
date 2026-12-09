@@ -6,11 +6,13 @@ OUT ?= output/benchmark/latest.json
 TECTONIC ?= tectonic
 PYTHON_FOR_CHILD = $(if $(findstring /,$(PYTHON)),$(abspath $(PYTHON)),$(PYTHON))
 
-.PHONY: help check-python install install-benchmark demo test lint check-docs verify-evidence check benchmark report build paper
+.PHONY: help check-python install install-benchmark demo test lint check-docs verify-evidence check benchmark benchmark-handoff report build paper
 .DEFAULT_GOAL := help
 
 help:
 	@printf '%s\n' 'Run from this repository root in a Python 3.11+ environment:' '  make install             Install local core + package + developer tools (CORE=... overrides path)' '  make install-benchmark   Also install optional benchmark/plot dependencies' '  make demo                Run the local generated-input demonstration' '  make test                Run this adapter test suite' '  make lint                Check Python lint and formatting' '  make check-docs          Check local Markdown links and headings' '  make verify-evidence     Verify recorded report arithmetic and measured source hashes' '  make check               Run lint, docs, tests and recorded-evidence checks' '  make benchmark           New run to ignored OUT=output/benchmark/latest.json (TRIALS=20)' '  make report              Regenerate tracked tables/figures from recorded evidence; see docs/development.md' '  make build               Build source archive and wheel locally (DIST=dist)' '  make paper               Rebuild the research PDF (requires TECTONIC and plotting dependencies)'
+
+	@printf '%s\n' '  make benchmark-handoff   Compare opt-in v2 and v1 QR size/local acquisition; use a fresh OUT=output/handoff/new.json'
 
 check-python:
 	$(PYTHON) -c 'import sys; sys.version_info >= (3, 11) or sys.exit("Python 3.11+ is required; set PYTHON=/path/to/a/supported/python")'
@@ -42,6 +44,9 @@ check: lint check-docs test verify-evidence
 
 benchmark:
 	$(PYTHON) scripts/benchmark.py --trials "$(TRIALS)" --output "$(OUT)"
+
+benchmark-handoff:
+	$(PYTHON) scripts/benchmark_handoff.py --trials "$(TRIALS)" --output "$(OUT)"
 
 report:
 	$(PYTHON) scripts/report.py
