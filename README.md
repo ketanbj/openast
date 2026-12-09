@@ -13,6 +13,8 @@ what the assistant may do with it.
 
 Real QR image encoding/decoding, challenge-bound display signatures, exact
 statement/resource checks, and a shared gateway for permission and local receipts.
+The opt-in [context-bound handoff](docs/handoff.md) carries the visual leg of a
+version 2 sight/tactile conjunction with a separate owner grant and stored challenge set.
 The prototype ends by writing a **local receipt**: a database record of an
 accepted request. Remote business actions and actuators need their own
 participating effect boundary.

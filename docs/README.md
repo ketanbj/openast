@@ -9,6 +9,7 @@ checks that statement, the exact request, and a separately signed owner grant.
 | Find implementation code | [Code map](code-map.md) |
 | Install, change code, run checks | [Development guide](development.md) |
 | Understand what a signature establishes | [Architecture](architecture.md), [threat model](threat-model.md) |
+| Use opt-in sight/tactile handoff conformance | [Context-bound handoff](handoff.md), [RFC](rfc-context-bound-handoff.md) |
 | Inspect measurements | [Recorded benchmarks](benchmarks/README.md), [environment](benchmarks/environment.json) |
 | Assess prior work and research claims | [Novelty boundaries](novelty.md) |
 | Read or rebuild the manuscript | [Paper guide](../paper/README.md) |

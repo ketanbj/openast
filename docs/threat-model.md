@@ -21,3 +21,10 @@ owner signer and SQLite administrator are trusted.
 The software consumes generated images and user-supplied image files. Benchmarks
 apply synthetic transformations; no camera, live relay, LLM or physical trial has
 been run. Native image decoders remain attack surface despite input bounds.
+
+The opt-in [v2 handoff](handoff.md) signs a complete composition challenge in a
+separate domain. The shared verifier rejects cross-interaction splices, substituted
+profiles, missing tactile evidence, slot swaps and conjunction downgrades against
+the exact stored challenge set. Each modality retains its existing guarantees and
+assumptions. A fresh sight/tactile pair can still be relayed and does not establish
+that the display and sensor were physically associated.

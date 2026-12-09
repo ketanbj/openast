@@ -44,3 +44,13 @@ depth/collection limits and duplicate-key rejection. Floats, nonfinite values,
 unknown fields and boolean timestamps are rejected. Signatures authenticate
 structured bytes only. This profile is not JOSE, COSE, RFC 8785, or the draft
 umbrella evidence schema. No wire interoperability is asserted.
+
+## Opt-in context-bound handoff
+
+`openast.handoff.respond` supports the explicitly separate version 2 composition
+profile. It signs the complete verifier-issued challenge under the composition
+domain and retains the existing visual observation and appraisal. The shared
+verifier owns the persisted sight/tactile challenge set, separate owner conjunction
+grant, per-modality guarantees and atomic local receipt. A QR signature cannot
+promote a replacement challenge to authority or establish camera/sensor co-location.
+See [handoff usage and conformance](handoff.md).

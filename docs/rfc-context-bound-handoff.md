@@ -1,6 +1,8 @@
 # RFC: Visual evidence across a context-bound handoff
 
-Status: proposed conformance extension, not implemented. 2026-12-08.
+Status: implemented as an opt-in version 2 conformance extension. 2026-12-08.
+
+See [usage and conformance](handoff.md). The existing version 1 profile is unchanged.
 
 ## Motivation
 
